@@ -1,0 +1,63 @@
+🔍 Fraud Transaction Detection using Circular Transaction Logic in Neo4j
+📘 Overview
+
+This project focuses on detecting fraudulent financial transactions by identifying circular money flows (e.g., A → B → C → A) using Neo4j, a graph database optimized for relationship-based data. The system automates the process of data extraction, structuring, graph creation, and fraud pattern detection directly within Neo4j.
+
+⚙️ Key Features
+
+Data Preprocessing:
+
+Extracts and cleans financial data from bank statements and DP (Demat) statements.
+
+Converts raw, unstructured data into a structured format suitable for graph ingestion.
+
+Graph Construction in Neo4j:
+
+Organizes entities (accounts, transactions, relationships) as nodes and edges using Cypher queries.
+
+Establishes connections based on sender-receiver relationships and transaction metadata.
+
+Circular Transaction Detection Logic:
+
+Implements custom Cypher-based algorithms to detect circular transaction loops (e.g., money returning to the originator through intermediaries).
+
+Supports parameterized queries for filtering by date range and transaction duration.
+
+Result Extraction:
+
+Generates detailed responses highlighting suspicious circular transactions, involved entities, and timelines.
+
+🧠 Technology Stack
+
+Database: Neo4j
+
+Query Language: Cypher
+
+Data Sources: Bank Statements, DP Statements
+
+Preprocessing Tools: Python (Pandas, CSV Parsing, Data Cleaning)
+
+🚀 Workflow Summary
+
+Extract & Preprocess Data → Clean and format transaction data.
+
+Load into Neo4j → Create nodes (Accounts) and relationships (Transactions).
+
+Execute Circular Transaction Logic → Identify circular paths using Cypher queries.
+
+Analyze & Export Results → Retrieve suspicious cycles with relevant metadata.
+
+📊 Example Query (Simplified)
+MATCH path = (a:Account)-[:TRANSACTION*1..3]->(a)
+WHERE ALL(r IN relationships(path) WHERE r.date >= $startDate AND r.date <= $endDate)
+RETURN path LIMIT 10;
+
+🧩 Customization
+
+Adjustable for different time periods, transaction durations, or relationship depths.
+
+Can be extended to detect multi-layered fraud networks or integrated with real-time monitoring systems.
+
+🏁 Outcome
+
+A robust Neo4j-based fraud detection framework capable of uncovering circular money movement patterns, providing actionable insights for financial fraud analysis and compliance monitoring.
